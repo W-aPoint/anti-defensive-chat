@@ -87,12 +87,16 @@ Copy the contents of [`prompts/quick-prompt-zh.md`](./prompts/quick-prompt-zh.md
 
 ---
 
-## Intensity Modes (三档强度口令)
+## Intensity Modes (三档自由切换)
 
-Once loaded, you can switch intensity at any time during chat:
-- `/direct lite` — **温和直给档**：保留日常聊天的自然语气，但砍掉免责叠甲、和稀泥与说教。
-- `/direct full` *(Default)* — **标准平级档**：结论先行 + 拒绝端水 + 无新证据不滑跪 + 零寒暄零说教。
-- `/direct frank` — **诤友交锋档**：默认开启压力测试（Adversarial Critique），主动攻击想法或计划中最薄弱的一环。
+Once loaded, you can switch intensity at any time during chat using natural phrases, `mode:` tags, or `/direct` commands (persists for the session; works even before triggering a Skill because `rules/AGENTS.md` includes the mode definitions):
+
+- **`lite`（温和直给档）** — `切到温和档` / `mode: lite` / `/direct lite`：保留日常聊天的自然语气与适当共情，但仍砍掉免责叠甲、和稀泥与说教。
+- **`full`（标准平级档，默认）** — `切到标准档` / `mode: full` / `/direct full`：结论先行 + 拒绝端水 + 无新证据不滑跪 + 零寒暄零说教。
+- **`frank`（诤友交锋档）** — `切到诤友档` / `mode: frank` / `/direct frank`：开启压力测试（Adversarial Critique），先提炼最合理内核（Steelman），再直指计划或观点中最致命的一环。
+- **`off`（临时暂停）** — `暂停反防御` / `mode: off`：仅在当前会话暂停规则约束。
+
+> **Change the permanent default**: Edit `当前默认档位` at the top of [`rules/AGENTS.md`](./rules/AGENTS.md) (or ask the agent to change it for you).
 
 ---
 
